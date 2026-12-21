@@ -58,7 +58,7 @@ export function PaySheet({ m, debt, onClose, onPaidAnotherWay }: { m: GroupModel
             <div className="flex flex-col gap-2 rounded-base border-2 border-border bg-[#FFF6DA] p-4">
               <p className="font-semibold">{opened ? 'Did the payment go through?' : 'Paid already?'}</p>
               <p className="text-sm text-muted">TTMM can’t see your UPI app, so tell it once the money has gone.</p>
-              <div className="mt-1 flex flex-wrap gap-2">
+              <div className="mt-1 flex flex-wrap gap-2 max-sm:*:grow">
                 <Button onClick={markPaid}>
                   <Check aria-hidden="true" /> I’ve paid {formatMoney(debt.amountMinor)}
                 </Button>
@@ -98,7 +98,7 @@ function NoUpi({ m, debt, onPaidAnotherWay }: { m: GroupModel; debt: Debt; onPai
     <div className="flex flex-col gap-5">
       <p>{payee.displayName} hasn’t added a UPI ID yet, so there’s nothing to pay to.</p>
       {joined ? (
-        <Button variant="neutral" onClick={ask} className="self-start">
+        <Button variant="neutral" onClick={ask} className="self-start max-sm:w-full">
           <MessageCircle aria-hidden="true" /> Ask on WhatsApp
         </Button>
       ) : (

@@ -193,7 +193,7 @@ function TestData() {
       <p className="mt-1 text-muted">
         Only in development. Makes real rows that sync, so you can try offline mode before the group and expense screens exist.
       </p>
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap gap-3 max-sm:*:grow">
         <Button variant="neutral" disabled={busy} onClick={createTrip}>
           Create a test trip
         </Button>

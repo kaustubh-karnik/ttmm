@@ -265,7 +265,7 @@ export function ItemizedSection({
                 </Button>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={`Who had ${label}`}>
+              <div className="phone-pairs mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={`Who had ${label}`}>
                 {people.map((p) => (
                   <PersonToggle
                     key={p.id}
@@ -321,7 +321,7 @@ export function ItemizedSection({
           );
         })}
       </ol>
-      <Button type="button" variant="neutral" onClick={addItem} className="self-start">
+      <Button type="button" variant="neutral" onClick={addItem} className="self-start max-sm:w-full">
         <Plus aria-hidden="true" /> Add item
       </Button>
 
@@ -359,7 +359,7 @@ export function ItemizedSection({
               <Trash2 aria-hidden="true" />
             </Button>
           </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Who shares the rest">
+          <div className="phone-pairs flex flex-wrap gap-2" role="group" aria-label="Who shares the rest">
             {people.map((p) => (
               <PersonToggle
                 key={p.id}

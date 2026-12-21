@@ -212,7 +212,7 @@ export function ExpenseDetail() {
       <div className="flex flex-col gap-6">
         {m.me && <YourShare m={m} e={e} />}
         {m.me && (
-          <div className="flex flex-wrap gap-2" aria-label="Actions">
+          <div className="flex flex-wrap gap-2 max-sm:*:grow" aria-label="Actions">
             <Link to="edit" className={buttonVariants({ variant: 'neutral' })}>
               <Pencil aria-hidden="true" /> Edit
             </Link>

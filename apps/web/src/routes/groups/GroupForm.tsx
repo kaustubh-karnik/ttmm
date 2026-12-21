@@ -101,7 +101,7 @@ export function GroupForm({ existing }: { existing?: GroupModel }) {
       {!g && <PageHeader title="New group" back="/groups" backLabel="Groups" />}
       <form onSubmit={submit} className="panel flex flex-col gap-7 p-5 sm:p-7" noValidate>
         <Field label="What kind of group?">
-          <Segmented label="Group type" value={type === 'friend' ? 'other' : type} options={TYPES} onChange={pickType} />
+          <Segmented label="Group type" value={type === 'friend' ? 'other' : type} options={TYPES} onChange={pickType} className="phone-pairs" />
         </Field>
 
         <Field label="Name" htmlFor="g-name" error={error && !name.trim() ? error : null}>
@@ -117,7 +117,7 @@ export function GroupForm({ existing }: { existing?: GroupModel }) {
         </Field>
 
         <Field label="Icon">
-          <div role="radiogroup" aria-label="Group icon" className="flex flex-wrap gap-2">
+          <div role="radiogroup" aria-label="Group icon" className="grid grid-cols-5 justify-items-center gap-y-2 sm:flex sm:flex-wrap sm:gap-2">
             {EMOJIS[type].map((em) => (
               <button
                 key={em}
@@ -210,7 +210,7 @@ export function GroupForm({ existing }: { existing?: GroupModel }) {
           </p>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-sm:*:grow">
           <Button type="submit" size="lg" disabled={busy}>
             {g ? 'Save changes' : 'Create group'}
           </Button>

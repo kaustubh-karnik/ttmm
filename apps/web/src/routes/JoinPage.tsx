@@ -78,7 +78,7 @@ export function JoinPage() {
           {dates && <p className="mt-1 font-semibold">{dates}</p>}
         </div>
         <div className="perforation mx-6" />
-        <div className="flex flex-wrap gap-2 p-6">
+        <div className="flex flex-wrap gap-2 p-6 max-sm:*:grow">
           {invite.members.map((x, i) => (
             <span key={x.id} className="inline-flex items-center gap-2 rounded-full border-2 border-border bg-secondary-background py-1 pr-3 pl-1 text-sm font-semibold">
               <PersonDot name={x.displayName} index={i} size="sm" />

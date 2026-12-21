@@ -107,7 +107,7 @@ export function GroupSettings() {
                 ? 'Settle up first: you can leave once your balance in this group is zero.'
                 : 'You’ll stop seeing this group. Someone can invite you back.'}
           </p>
-          <Button className="mt-4" variant="danger" disabled={!isCreator && myNet !== 0} onClick={() => setConfirm(isCreator ? 'delete' : 'leave')}>
+          <Button className="mt-4 max-sm:w-full" variant="danger" disabled={!isCreator && myNet !== 0} onClick={() => setConfirm(isCreator ? 'delete' : 'leave')}>
             {isCreator ? <Trash2 aria-hidden="true" /> : <LogOut aria-hidden="true" />}
             {isCreator ? 'Delete group' : 'Leave group'}
           </Button>

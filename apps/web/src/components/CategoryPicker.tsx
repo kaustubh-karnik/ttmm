@@ -18,7 +18,7 @@ export function CategoryPicker({ value, guessed, onChange }: { value: string; gu
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
-        className="tap flex items-center gap-3 self-start rounded-base py-1 pr-2 text-left"
+        className="tap flex items-center gap-3 self-start rounded-base py-1 pr-2 text-left max-sm:w-full"
       >
         <span className={cn('grid size-10 shrink-0 place-items-center rounded-base border-2 border-border text-xl', c.bg)} aria-hidden="true">
           {c.emoji}
@@ -27,7 +27,7 @@ export function CategoryPicker({ value, guessed, onChange }: { value: string; gu
           <span className="block text-sm text-muted">Category{guessed && value !== 'general' ? ' (guessed)' : ''}</span>
           <span className="font-heading font-bold">{c.label}</span>
         </span>
-        <ChevronDown className={cn('size-5 transition-transform', open && 'rotate-180')} aria-hidden="true" strokeWidth={2.5} />
+        <ChevronDown className={cn('size-5 transition-transform max-sm:ml-auto', open && 'rotate-180')} aria-hidden="true" strokeWidth={2.5} />
       </button>
       {open && (
         <div id={id} role="radiogroup" aria-label="Category" className="grid grid-cols-2 gap-2 sm:grid-cols-3">

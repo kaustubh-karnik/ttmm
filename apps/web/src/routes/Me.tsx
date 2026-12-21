@@ -335,7 +335,7 @@ function ThisDevice() {
               <Check className="size-4" strokeWidth={3} aria-hidden="true" /> Installed. Works offline.
             </span>
           ) : canInstall ? (
-            <Button size="sm" className="self-start" onClick={() => void promptInstall()}>
+            <Button size="sm" className="self-start max-sm:w-full" onClick={() => void promptInstall()}>
               <Download aria-hidden="true" /> Install TTMM
             </Button>
           ) : (

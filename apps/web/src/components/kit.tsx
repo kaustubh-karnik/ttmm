@@ -55,13 +55,13 @@ export function PersonToggle({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'tap inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border py-1 pr-3.5 pl-1 font-semibold transition-[transform,box-shadow] duration-100',
+        'tap inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full border-2 border-border py-1 pr-3.5 pl-1 font-semibold transition-[transform,box-shadow] duration-100',
         checked ? 'bg-accent shadow-sm' : 'bg-secondary-background text-muted',
         disabled && 'opacity-50',
       )}
     >
       <PersonDot name={dotName ?? name} index={index} size="sm" className={cn(!checked && 'grayscale opacity-60')} />
-      <span className={cn(!checked && 'line-through decoration-2')}>{name}</span>
+      <span className={cn('min-w-0 truncate', !checked && 'line-through decoration-2')}>{name}</span>
       {checked && <Check className="size-4" strokeWidth={3} aria-hidden="true" />}
     </button>
   );
@@ -82,7 +82,7 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn('flex flex-wrap gap-2', className)}>
+    <div role="radiogroup" aria-label={label} className={cn('flex flex-wrap gap-2 max-sm:*:grow', className)}>
       {options.map((o) => (
         <button
           key={o.value}

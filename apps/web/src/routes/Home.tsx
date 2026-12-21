@@ -155,7 +155,7 @@ function SetupPanel({ hasUpi, hasGroup }: { hasUpi: boolean; hasGroup: boolean }
         <Step done title="Sign in with Google" />
         <Step done={hasUpi} title="Add your UPI ID">
           <p className="text-sm text-muted">So friends can pay you straight from a WhatsApp link.</p>
-          <Link to="/me" className={cn(buttonVariants({ variant: 'neutral', size: 'sm' }), 'self-start')}>
+          <Link to="/me" className={cn(buttonVariants({ variant: 'neutral', size: 'sm' }), 'self-start max-sm:w-full')}>
             Add UPI ID
           </Link>
         </Step>

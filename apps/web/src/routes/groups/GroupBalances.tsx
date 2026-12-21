@@ -83,7 +83,7 @@ export function GroupBalances() {
               so reminders come with a link that pays you straight away.
             </p>
           )}
-          <div className="mt-5 flex flex-wrap gap-2 border-t-2 border-dashed border-border pt-4">
+          <div className="mt-5 flex flex-wrap gap-2 border-t-2 max-sm:*:grow border-dashed border-border pt-4">
             <Button variant="neutral" onClick={() => openWhatsApp(summary())}>
               <MessageCircle aria-hidden="true" /> Share on WhatsApp
             </Button>
@@ -344,7 +344,7 @@ function DebtRow({ m, d, onPay, onRemind, onRecord }: { m: GroupModel; d: Debt; 
         </div>
         <Amount minor={d.amountMinor} className="shrink-0 text-xl sm:text-2xl" />
       </div>
-      <div className="mt-3 flex flex-wrap justify-end gap-2">
+      <div className="mt-3 flex flex-wrap justify-end gap-2 max-sm:*:grow">
         {iPay ? (
           <>
             <Button size="sm" variant="neutral" onClick={onRecord}>

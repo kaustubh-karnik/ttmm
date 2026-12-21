@@ -143,7 +143,7 @@ export function PhotoPicker({
       )}
       <input ref={input} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden="true" onChange={pick} />
       {room > 0 && (
-        <Button type="button" variant="neutral" className="self-start" onClick={() => input.current?.click()} disabled={busy}>
+        <Button type="button" variant="neutral" className="self-start max-sm:w-full" onClick={() => input.current?.click()} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : <ImagePlus aria-hidden="true" />}
           {busy ? 'Getting it ready…' : 'Add a photo'}
         </Button>

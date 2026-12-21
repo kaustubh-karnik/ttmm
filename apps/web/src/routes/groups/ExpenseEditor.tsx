@@ -313,13 +313,13 @@ function ExpenseEditor({ m, existing, previous }: { m: GroupModel; existing?: Ex
                   ))}
                 </div>
                 <label className="flex items-center gap-2 text-sm">
-                  <span className="text-muted">Or pick a date:</span>
-                  <Input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-10 w-auto text-sm" />
+                  <span className="shrink-0 text-muted">Or pick a date:</span>
+                  <Input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-10 flex-1 text-sm sm:w-auto sm:flex-none" />
                 </label>
               </Field>
             ) : (
               <Field label="Date" htmlFor="x-date">
-                <Input id="x-date" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="w-auto" />
+                <Input id="x-date" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="sm:w-auto" />
               </Field>
             )}
           </section>
@@ -334,7 +334,7 @@ function ExpenseEditor({ m, existing, previous }: { m: GroupModel; existing?: Ex
               </Button>
             </div>
             {!multiPay ? (
-              <div role="radiogroup" aria-labelledby="paid-title" className="flex flex-wrap gap-2">
+              <div role="radiogroup" aria-labelledby="paid-title" className="phone-pairs flex flex-wrap gap-2">
                 {shown.map((p) => (
                   <button
                     key={p.id}
@@ -343,12 +343,12 @@ function ExpenseEditor({ m, existing, previous }: { m: GroupModel; existing?: Ex
                     aria-checked={payer === p.id}
                     onClick={() => setPayer(p.id)}
                     className={cn(
-                      'inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border py-1 pr-3.5 pl-1 font-semibold',
+                      'inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full border-2 border-border py-1 pr-3.5 pl-1 font-semibold',
                       payer === p.id ? 'bg-main shadow-sm' : 'bg-secondary-background',
                     )}
                   >
                     <PersonDot name={p.displayName} index={idx(p.id)} size="sm" />
-                    {m.name(p.id)}
+                    <span className="min-w-0 truncate">{m.name(p.id)}</span>
                   </button>
                 ))}
               </div>
@@ -412,7 +412,7 @@ function ExpenseEditor({ m, existing, previous }: { m: GroupModel; existing?: Ex
                 )}
               </div>
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-labelledby="split-title">
+            <div className="phone-pairs flex flex-wrap gap-2" role="group" aria-labelledby="split-title">
               {shown.map((p) => (
                 <PersonToggle key={p.id} name={m.name(p.id)} dotName={p.displayName} index={idx(p.id)} checked={participants.includes(p.id)} onChange={(on) => toggle(p.id, on)} />
               ))}

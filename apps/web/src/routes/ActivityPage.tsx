@@ -112,7 +112,7 @@ export function ActivityPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <PageHeader title="Activity" />
-      <div role="radiogroup" aria-label="Show" className="flex flex-wrap gap-2">
+      <div role="radiogroup" aria-label="Show" className="flex flex-wrap gap-2 max-sm:*:grow">
         {FILTERS.map((f) => (
           <button
             key={f.id}
