@@ -72,11 +72,13 @@ After claiming the domain (GitHub Student Pack → .TECH Domains):
 az containerapp env show -n ttmm-env -g ttmm-rg --query properties.staticIp -o tsv
 ```
 
+If that prints nothing (newer environments leave it empty), use the IP the app's own address resolves to: `Resolve-DnsName <app>.azurecontainerapps.io -Type A`.
+
 ```powershell
 az containerapp show -n ttmm -g ttmm-rg --query properties.customDomainVerificationId -o tsv
 ```
 
-At your domain's DNS settings add:
+At your domain's DNS settings (for get.tech: the domain's DNS management page in your get.tech control panel) delete any parking A record for the root, then add:
 
 | Type | Name | Value |
 |---|---|---|
@@ -115,6 +117,10 @@ Add `https://ttmmapp.tech` to the Google client's Authorised JavaScript origins.
 Keep the app at **one replica**: live updates and rate limits are kept in memory, so a second copy would miss events.
 
 ## If something goes wrong
+
+- **"RequestDisallowedByAzure ... without authenticating through MFA":** Azure needs a sign-in with a second step for any change. Turn on two-step verification for your Microsoft account (account.microsoft.com/security), then `az logout` and `az login --use-device-code` so Windows doesn't reuse the old sign-in.
+- **"ExpressCustomDomainsNotSupported":** the environment was created as an Express environment, which can't have a custom domain. The setup script now creates a WorkloadProfiles one; an existing Express environment has to be deleted (app first) and the script run again. The database is kept.
+- **"InternalServerError" at the end of setup:** a temporary Azure error. Check the app with `az containerapp show -n ttmm -g ttmm-rg`; if it exists, set `APP_ORIGIN` with `az containerapp update` instead of rerunning everything.
 
 - **Health check fails right after setup:** the first start runs database migrations; give it a minute, then check the logs.
 - **"Couldn't sign in" on the live site:** its URL is missing from the Google client's Authorised JavaScript origins, or `APP_ORIGIN` doesn't match the address in the browser.

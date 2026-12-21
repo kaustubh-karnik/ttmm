@@ -247,16 +247,16 @@ export function ItemizedSection({
           const label = it.name.trim() || `Item ${n + 1}`;
           return (
             <li key={it.id} className="rounded-base border-2 border-border bg-background/50 p-3 sm:p-4">
-              <div className="grid grid-cols-[minmax(0,1fr)_4rem_6.5rem_auto] items-end gap-2">
-                <label className="flex min-w-0 flex-col gap-1">
+              <div className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_4.5rem_7rem_auto]">
+                <label className="col-span-3 flex min-w-0 flex-col gap-1 sm:col-span-1">
                   <span className="text-xs font-semibold text-muted">Item {n + 1}</span>
                   <Input value={it.name} onChange={(e) => setItem(it.id, { name: e.target.value })} placeholder={['Pizza', 'Beer', 'Dessert'][n % 3]} maxLength={80} aria-label={`Item ${n + 1} name`} />
                 </label>
-                <label className="flex flex-col gap-1">
+                <label className="flex min-w-0 flex-col gap-1">
                   <span className="text-xs font-semibold text-muted">Qty</span>
                   <Input value={it.qty} onChange={(e) => setItem(it.id, { qty: e.target.value })} inputMode="decimal" className="amount px-2 text-center" aria-label={`${label} quantity`} />
                 </label>
-                <label className="flex flex-col gap-1">
+                <label className="flex min-w-0 flex-col gap-1">
                   <span className="text-xs font-semibold text-muted">Price each</span>
                   <Input value={it.price} onChange={(e) => setItem(it.id, { price: e.target.value })} inputMode="decimal" placeholder="₹0" className="amount px-2 text-right" aria-label={`${label} price each`} />
                 </label>
@@ -327,18 +327,20 @@ export function ItemizedSection({
 
       <fieldset className="flex flex-col gap-3 border-t-2 border-dashed border-border pt-5">
         <legend className="sr-only">Tax, tip and discount</legend>
-        <div className="grid gap-3 xs:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           {(
             [
               ['charges', 'Tax & charges', 'GST, service'],
-              ['tip', 'Tip', ''],
+              ['tip', 'Tip', 'For the staff'],
               ['discount', 'Discount', 'Taken off'],
             ] as const
           ).map(([k, label, hint]) => (
-            <label key={k} className="flex flex-col gap-1">
-              <span className="font-heading font-bold">{label}</span>
+            <label key={k} className="grid min-w-0 grid-cols-[minmax(0,1fr)_8rem] items-center gap-x-3 gap-y-1 sm:grid-cols-1 sm:items-start">
+              <span className="flex min-w-0 flex-col">
+                <span className="font-heading font-bold">{label}</span>
+                <span className="text-xs text-muted">{hint}</span>
+              </span>
               <Input value={draft[k]} onChange={(e) => onChange({ ...draft, [k]: e.target.value })} inputMode="decimal" placeholder="₹0" className="amount text-right" />
-              {hint && <span className="text-xs text-muted">{hint}</span>}
             </label>
           ))}
         </div>
@@ -348,7 +350,7 @@ export function ItemizedSection({
       {draft.showRest ? (
         <div className="flex flex-col gap-3 rounded-base border-2 border-dashed border-border p-3 sm:p-4">
           <div className="flex items-end gap-2">
-            <label className="flex flex-1 flex-col gap-1">
+            <label className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="font-heading font-bold">Split the rest equally</span>
               <span className="text-xs text-muted">Anything you didn’t list item by item.</span>
               <Input value={draft.rest} onChange={(e) => onChange({ ...draft, rest: e.target.value })} inputMode="decimal" placeholder="₹0" className="amount mt-1 text-right" />

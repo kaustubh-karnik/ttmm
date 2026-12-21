@@ -67,7 +67,7 @@ export function ReceiptScan({ onResult }: { onResult: (r: ParsedReceipt, photo: 
 
   const working = state.phase === 'working';
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex w-full flex-col gap-1.5 sm:w-auto sm:items-end">
       <input
         ref={input}
         type="file"
@@ -82,12 +82,12 @@ export function ReceiptScan({ onResult }: { onResult: (r: ParsedReceipt, photo: 
           if (f) void read(f);
         }}
       />
-      <Button type="button" variant="accent" onClick={() => input.current?.click()} disabled={working}>
+      <Button type="button" variant="accent" className="w-full sm:w-auto" onClick={() => input.current?.click()} disabled={working}>
         {working ? <Loader2 className="motion-safe:animate-spin" aria-hidden="true" /> : <Camera aria-hidden="true" />}
         {working ? `${state.label}… ${Math.round(state.progress * 100)}%` : 'Scan receipt'}
       </Button>
-      <p className="max-w-[28ch] text-right text-xs text-muted" aria-live="polite">
-        {state.phase === 'done' || state.phase === 'error' ? state.message : 'Read on your phone. The photo isn’t uploaded or kept.'}
+      <p className="text-sm text-muted sm:max-w-[30ch] sm:text-right sm:text-xs" aria-live="polite">
+        {state.phase === 'done' || state.phase === 'error' ? state.message : 'Read on your phone. The photo is added to this bill’s photos.'}
       </p>
     </div>
   );

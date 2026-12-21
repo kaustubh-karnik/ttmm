@@ -103,8 +103,14 @@ if ($pgExists) {
     -g $ResourceGroup -n $pgServer -l $Location `
     --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 16 `
     --admin-user $pgUser --admin-password $pgPassword `
-    --public-access 0.0.0.0 --database-name ttmm `
+    --public-access 0.0.0.0 `
     --yes --only-show-errors | Out-Null
+}
+# The database is created on its own: newer az versions only accept --database-name on create for elastic clusters.
+$dbExists = Get-AzQuiet postgres flexible-server db show -g $ResourceGroup -s $pgServer -n ttmm --query name -o tsv
+if (-not $dbExists) {
+  Write-Host '== Database ttmm'
+  Invoke-Az postgres flexible-server db create -g $ResourceGroup -s $pgServer -n ttmm --only-show-errors | Out-Null
 }
 $pgHost = Invoke-Az postgres flexible-server show -g $ResourceGroup -n $pgServer --query fullyQualifiedDomainName -o tsv
 $databaseUrl = "postgres://${pgUser}:${pgPassword}@${pgHost}:5432/ttmm?sslmode=require"
@@ -112,7 +118,9 @@ $databaseUrl = "postgres://${pgUser}:${pgPassword}@${pgHost}:5432/ttmm?sslmode=r
 Write-Host "== Container Apps environment $Name-env"
 $envExists = Get-AzQuiet containerapp env show -n "$Name-env" -g $ResourceGroup --query name -o tsv
 if (-not $envExists) {
-  Invoke-Az containerapp env create -n "$Name-env" -g $ResourceGroup -l $Location --only-show-errors | Out-Null
+  # WorkloadProfiles (with only the pay-per-use Consumption profile): newer az versions otherwise make an
+  # "Express" environment, which can't have a custom domain.
+  Invoke-Az containerapp env create -n "$Name-env" -g $ResourceGroup -l $Location --environment-mode WorkloadProfiles --only-show-errors | Out-Null
 }
 
 Write-Host "== Container App $Name from $image"
