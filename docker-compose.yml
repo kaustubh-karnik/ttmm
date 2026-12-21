@@ -1,0 +1,35 @@
+# Local development database (and, optionally, the full app in one container).
+#   docker compose up -d db          → Postgres on localhost:5432 for `npm run dev:api`
+#   docker compose up --build app    → the production image at http://localhost:8787
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ttmm
+      POSTGRES_PASSWORD: ttmm
+      POSTGRES_DB: ttmm
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ttmm"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://ttmm:ttmm@db:5432/ttmm
+      APP_ORIGIN: http://localhost:8787
+      JWT_SECRET: local-docker-secret-change-me-0123456789
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    ports:
+      - "8787:8787"
+    profiles: ["app"]
+
+volumes:
+  pgdata:

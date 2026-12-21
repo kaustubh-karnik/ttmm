@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource-variable/figtree';
+
+/* ───────────────────────── TTMM "Bill Stub" tokens (light only) ─────────────────────────
+   Names follow the neobrutalism.dev component contract (main, border, shadow,
+   secondary-background…) so registry components work unchanged. See docs/design.md. */
+:root {
+  color-scheme: light;
+  --background: #efeaff;            /* canvas: lilac */
+  --secondary-background: #ffffff;  /* panels, cards, inputs */
+  --foreground: #000000;            /* ink */
+  --main: #ffc93c;                  /* saffron: brand, primary action */
+  --main-foreground: #000000;
+  --accent: #a88bff;                /* jamun: tags, selected chips */
+  --border: #000000;
+  --ring: #000000;
+  --overlay: rgb(20 10 50 / 0.55);
+  --shadow: 4px 4px 0px 0px var(--border);
+  --shadow-small: 2px 2px 0px 0px var(--border);
+  --muted: #5b5670;                 /* secondary text: 7:1 on white, 6:1 on canvas */
+
+  /* Money status: always paired with a label and an icon, never colour alone */
+  --owed: #3ddc97;     /* mint: you get back */
+  --owe: #ff6b6b;      /* chilli: you owe */
+  --settled: #e6e2f0;
+  --info: #8ec5ff;
+  --status-foreground: #000000;
+
+  --chart-1: #ffc93c;
+  --chart-2: #a88bff;
+  --chart-3: #ff6b6b;
+  --chart-4: #3ddc97;
+  --chart-5: #8ec5ff;
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-background: var(--background);
+  --color-secondary-background: var(--secondary-background);
+  --color-foreground: var(--foreground);
+  --color-main-foreground: var(--main-foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-owed: var(--owed);
+  --color-owe: var(--owe);
+  --color-settled: var(--settled);
+  --color-info: var(--info);
+  --color-status-foreground: var(--status-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --spacing-boxShadowX: 4px;
+  --spacing-boxShadowY: 4px;
+  --spacing-reverseBoxShadowX: -4px;
+  --spacing-reverseBoxShadowY: -4px;
+  --radius-base: 10px;
+  --radius-panel: 14px;
+  --font-weight-base: 500;
+  --font-weight-heading: 750;
+  --shadow-shadow: var(--shadow);
+  --shadow-sm: var(--shadow-small);
+
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+
+  /* Breakpoints from the design language */
+  --breakpoint-xs: 22.5rem;   /* 360px  phones */
+  --breakpoint-sm: 40rem;     /* 640px  tablets / foldables → nav rail */
+  --breakpoint-lg: 64rem;     /* 1024px laptops → sidebar */
+  --breakpoint-2xl: 90rem;    /* 1440px desktops / TVs */
+}
+
+@layer base {
+  /* A grid is one column that may shrink until it says otherwise (grid-cols-*). Without this, the
+     automatic column grows to fit its widest content and pushes the page past narrow screens. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Fluid type: 16px on phones → 17px on big screens */
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (min-width: 90rem) {
+    html { font-size: 1.125rem; }
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-weight: var(--font-weight-base);
+    min-height: 100dvh;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--main); color: #000; }
+  /* Thick, always-visible keyboard focus */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  button, [role='button'], a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  /* A white panel: the app's quiet default surface. */
+  .panel {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--secondary-background);
+    box-shadow: var(--shadow);
+  }
+
+  /* The one bold thing: a paper bill stub with a torn zig-zag bottom edge (drawn by <Stub>).
+     The shadow is a drop-shadow so it follows the torn edge. */
+  .stub {
+    position: relative;
+    border: 2px solid var(--border);
+    border-bottom: 0;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+    margin-bottom: 18px;
+    filter: drop-shadow(4px 4px 0 var(--border));
+  }
+  /* Dashed perforation line inside a stub. */
+  .perforation {
+    border-top: 2px dashed var(--border);
+  }
+}
+
+@layer utilities {
+  /* Money: aligned digits, never truncated */
+  .amount {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-family: var(--font-heading);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .condensed { font-stretch: 80%; }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pl-safe { padding-left: env(safe-area-inset-left); }
+  .pr-safe { padding-right: env(safe-area-inset-right); }
+  /* Minimum touch target */
+  .tap { min-height: 44px; min-width: 44px; }
+}
+
+/* Press: the element drops into its own shadow. Used on everything clickable that has a shadow. */
+@utility press {
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  @media (hover: hover) {
+    &:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--shadow-small);
+    }
+  }
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

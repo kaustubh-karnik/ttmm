@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.pglite/
+
+# Personal Claude Code settings
+.claude/settings.local.json
