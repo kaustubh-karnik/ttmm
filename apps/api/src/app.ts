@@ -39,7 +39,9 @@ export function createApp({ config, db, verifyGoogle, events = new EventHub() }:
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", 'https://accounts.google.com/gsi/client', 'https://cdn.jsdelivr.net', "'wasm-unsafe-eval'"],
         workerSrc: ["'self'", 'blob:'],
-        connectSrc: ["'self'", 'https://accounts.google.com/gsi/', 'https://cdn.jsdelivr.net'],
+        // googleusercontent (profile photos) is needed here as well as in imgSrc: the service worker
+        // fetches them to cache them, and its fetches count as connections, not images.
+        connectSrc: ["'self'", 'https://accounts.google.com/gsi/', 'https://cdn.jsdelivr.net', 'https://*.googleusercontent.com'],
         frameSrc: ['https://accounts.google.com/gsi/'],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://accounts.google.com/gsi/style'],
         imgSrc: ["'self'", 'data:', 'blob:', 'https://*.googleusercontent.com'],

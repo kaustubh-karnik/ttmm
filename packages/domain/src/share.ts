@@ -91,8 +91,11 @@ export function billBreakdownText(
   return lines.join('\n');
 }
 
-/** https://wa.me/?text=… (opens WhatsApp or WhatsApp Web with the text filled in). */
+/**
+ * Opens WhatsApp or WhatsApp Web with the text filled in. Goes straight to api.whatsapp.com:
+ * wa.me redirects there too, but turns emoji such as 🧾 into "�" on the way.
+ */
 export function whatsappUrl(text: string, phone?: string): string {
-  const to = phone ? phone.replace(/\D/g, '') : '';
-  return `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
+  const to = phone ? `phone=${phone.replace(/\D/g, '')}&` : '';
+  return `https://api.whatsapp.com/send?${to}text=${encodeURIComponent(text)}`;
 }

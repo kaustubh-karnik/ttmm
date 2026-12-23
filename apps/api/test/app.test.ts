@@ -27,6 +27,9 @@ describe('API skeleton', () => {
     const res = await app.request('/api/version');
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     const csp = res.headers.get('content-security-policy') ?? '';
+    // Profile photos: shown by the page (img-src) and fetched by the service worker (connect-src).
+    expect(csp).toMatch(/img-src [^;]*https:\/\/\*\.googleusercontent\.com/);
+    expect(csp).toMatch(/connect-src [^;]*https:\/\/\*\.googleusercontent\.com/);
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("frame-ancestors 'none'");
   });

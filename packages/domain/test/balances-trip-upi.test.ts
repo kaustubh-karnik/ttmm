@@ -116,7 +116,12 @@ describe('UPI and sharing', () => {
     const text = groupSummaryText({ groupName: 'Goa Trip', origin: 'https://ttmmapp.tech', members }, [{ from: 'B', to: 'A', amountMinor: 45000 }], 180000);
     expect(text).toContain('Rohan → Kaustubh: *₹450*');
     expect(text).toContain('https://ttmmapp.tech/pay?pa=kaustubh%40okaxis');
-    expect(whatsappUrl(text)).toMatch(/^https:\/\/wa\.me\/\?text=/);
+    // Not wa.me: its redirect breaks emoji.
+    const url = new URL(whatsappUrl(text));
+    expect(url.origin + url.pathname).toBe('https://api.whatsapp.com/send');
+    expect(url.searchParams.get('text')).toBe(text);
+    expect(url.searchParams.get('text')).toContain('🧾');
+    expect(new URL(whatsappUrl(text, '+91 98765 43210')).searchParams.get('phone')).toBe('919876543210');
   });
 });
 
